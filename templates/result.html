@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Analysis Result</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>AI Product Analysis</h1>
+
+        <p class="subtitle">
+            Product Authenticity Verification Report
+        </p>
+
+        <!-- Uploaded Product Image -->
+
+        <img src="{{ url_for('static', filename='uploads/' + image_name) }}"
+             class="product-image">
+
+        <!-- Authenticity Badge -->
+
+        <div class="{{ badge_class }}">
+            {{ badge }}
+        </div>
+
+        <!-- Result Card -->
+
+        <div class="result-card">
+
+            <h2>Analysis Report</h2>
+
+            <div class="analysis-content">
+
+                <div class="formatted-result">
+
+                    {% for line in ai_result.split('\n') %}
+
+                        {% if line.strip() != "" %}
+                            <p>{{ line }}</p>
+                        {% endif %}
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Back Button -->
+
+        <div class="button-group">
+
+            <a href="/" class="back-btn">
+                Analyze Another Product
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

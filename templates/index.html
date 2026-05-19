@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>AuthentiCheck AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>AuthentiCheck AI</h1>
+
+        <p class="subtitle">
+            AI Powered Fake Product Detection System
+        </p>
+
+        <form action="/analyze"
+              method="POST"
+              enctype="multipart/form-data">
+
+            <input type="text"
+                   name="product_name"
+                   placeholder="Enter Product Name"
+                   required>
+
+            <input type="number"
+                   name="price"
+                   placeholder="Enter Product Price"
+                   required>
+
+            <input type="text"
+                   name="category"
+                   placeholder="Enter Product Category"
+                   required>
+
+            <input type="file"
+                   name="image"
+                   required>
+
+            <!-- Analyze Button -->
+
+            <button type="submit" id="analyze-btn">
+                Analyze Product
+            </button>
+
+            <!-- Loading Text -->
+
+            <div id="loading">
+                Analyzing Product...
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const form = document.querySelector("form");
+        const loading = document.getElementById("loading");
+
+        form.addEventListener("submit", function() {
+
+            loading.style.display = "block";
+
+        });
+
+    </script>
+
+</body>
+
+</html>
